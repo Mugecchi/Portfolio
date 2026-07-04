@@ -1,4 +1,6 @@
 import { SectionHeading } from "./SectionHeading";
+import { SlideInLeft } from "./animations";
+import { stagger } from "../lib/animation";
 
 const experience = [
 	{
@@ -27,23 +29,25 @@ export function Experience() {
 								<span className="h-2 w-2 rounded-full bg-primary shadow-glow" />
 							</span>
 
-							<div className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40">
-								<div className="flex flex-wrap items-baseline justify-between gap-2">
-									<h3 className="text-lg font-semibold">
-										{e.role}{" "}
-										<span className="text-muted-foreground">· {e.company}</span>
-									</h3>
-									<span className="font-mono text-xs text-primary">
-										{e.period}
-									</span>
+							<SlideInLeft delay={stagger(i, 150)}>
+								<div className="rounded-2xl border border-border bg-card p-6 card-hover">
+									<div className="flex flex-wrap items-baseline justify-between gap-2">
+										<h3 className="text-lg font-semibold">
+											{e.role}{" "}
+											<span className="text-muted-foreground">· {e.company}</span>
+										</h3>
+										<span className="font-mono text-xs text-primary">
+											{e.period}
+										</span>
+									</div>
+									<p className="mt-3 text-sm text-muted-foreground">
+										{e.description}
+									</p>
 								</div>
-								<p className="mt-3 text-sm text-muted-foreground">
-									{e.description}
-								</p>
-							</div>
+							</SlideInLeft>
 
 							{i === 0 && (
-								<span className="absolute -left-[34px] top-3 h-3 w-3 animate-ping rounded-full bg-primary/60" />
+								<span className="absolute -left-[34px] top-3 h-3 w-3 animate-ping-slow rounded-full bg-primary/60" />
 							)}
 						</li>
 					))}

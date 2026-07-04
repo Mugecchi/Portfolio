@@ -1,4 +1,6 @@
 import { SectionHeading } from "./SectionHeading";
+import { SlideUp } from "./animations";
+import { stagger } from "../lib/animation";
 
 const groups = [
 	{
@@ -41,28 +43,27 @@ export function Skills() {
 				/>
 
 				<div className="mt-16 grid gap-6 md:grid-cols-3">
-					{groups.map((g) => (
-						<div
-							key={g.title}
-							className="rounded-2xl border border-border bg-card/60 p-6 backdrop-blur"
-						>
-							<div className="flex items-center gap-2">
-								<span className="h-2 w-2 rounded-full bg-primary shadow-glow" />
-								<h3 className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
-									{g.title}
-								</h3>
+					{groups.map((g, i) => (
+						<SlideUp key={g.title} delay={stagger(i, 120)}>
+							<div className="rounded-2xl border border-border bg-card/60 p-6 backdrop-blur card-hover">
+								<div className="flex items-center gap-2">
+									<span className="h-2 w-2 rounded-full bg-primary shadow-glow" />
+									<h3 className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
+										{g.title}
+									</h3>
+								</div>
+								<div className="mt-5 flex flex-wrap gap-2">
+									{g.skills.map((s) => (
+										<span
+											key={s}
+											className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm transition-all hover:scale-105 hover:border-primary/50 hover:text-primary"
+										>
+											{s}
+										</span>
+									))}
+								</div>
 							</div>
-							<div className="mt-5 flex flex-wrap gap-2">
-								{g.skills.map((s) => (
-									<span
-										key={s}
-										className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm transition-colors hover:border-primary/50 hover:text-primary"
-									>
-										{s}
-									</span>
-								))}
-							</div>
-						</div>
+						</SlideUp>
 					))}
 				</div>
 			</div>

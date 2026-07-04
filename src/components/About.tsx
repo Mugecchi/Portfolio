@@ -1,5 +1,7 @@
 import { Coffee, Globe, Rocket } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { SlideUp } from "./animations";
+import { stagger } from "../lib/animation";
 
 const highlights = [
 	{
@@ -30,11 +32,9 @@ export function About() {
 				/>
 
 				<div className="mt-16 grid gap-6 md:grid-cols-3">
-					{highlights.map(({ icon: Icon, title, text }) => (
-						<div
-							key={title}
-							className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-card"
-						>
+					{highlights.map(({ icon: Icon, title, text }, i) => (
+						<SlideUp key={title} delay={stagger(i, 100)}>
+							<div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 card-hover">
 							<div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
 							<div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-glow">
 								<Icon className="h-5 w-5" />
@@ -42,6 +42,7 @@ export function About() {
 							<h3 className="mt-5 text-lg font-semibold">{title}</h3>
 							<p className="mt-2 text-sm text-muted-foreground">{text}</p>
 						</div>
+						</SlideUp>
 					))}
 				</div>
 			</div>

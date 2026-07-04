@@ -1,6 +1,8 @@
 import { ArrowUpRight, Code } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { SectionHeading } from "./SectionHeading";
+import { SlideUp } from "./animations";
+import { stagger } from "../lib/animation";
 
 interface Project {
 	title: string;
@@ -159,13 +161,13 @@ export function Projects() {
 				</div>
 
 				<div className="mt-16 grid gap-6 md:grid-cols-2">
-					{projects.map((p) => (
-						<article
-							key={p.title}
-							className={`group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-elevated ${
-								p.featured ? "md:p-8" : ""
-							}`}
-						>
+					{projects.map((p, i) => (
+						<SlideUp key={p.title} delay={stagger(i, 100)}>
+							<article
+								className={`group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-elevated ${
+									p.featured ? "md:p-8" : ""
+								}`}
+							>
 							<div
 								className={`pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br ${p.gradient} blur-3xl opacity-60 transition-opacity group-hover:opacity-100`}
 							/>
@@ -217,6 +219,7 @@ export function Projects() {
 								</div>
 							</div>
 						</article>
+						</SlideUp>
 					))}
 				</div>
 			</div>
